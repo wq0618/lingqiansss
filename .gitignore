@@ -10,6 +10,7 @@ venv/
 # 运行时产物
 .screenshots/
 .trae-html-share-packages/
+*.log
 
 # 系统
 .DS_Store
