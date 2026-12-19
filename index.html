@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#B5342A">
+  <title>灵签 · 一签知心意</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 全局顶栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" data-nav="home">
+        <span class="brand-seal">灵</span>
+        <span class="brand-name">灵签</span>
+      </div>
+      <nav class="topnav">
+        <a href="#/home" data-nav="home">首页</a>
+        <a href="#/create" data-nav="create">创建签筒</a>
+        <a href="#/my" data-nav="my">我的签筒</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ============ 1. 首页 / 落地页 ============ -->
+    <section class="page page-home active" id="page-home">
+      <div class="home-bg">
+        <div class="home-moon"></div>
+        <div class="home-cloud cloud-1"></div>
+        <div class="home-cloud cloud-2"></div>
+      </div>
+      <div class="home-content">
+        <div class="home-seal-big">靈</div>
+        <h1 class="home-title">灵 签</h1>
+        <p class="home-sub">摇一签筒 · 问一心事 · 解一段缘</p>
+        <p class="home-desc">为朋友小圈子打造的在线抽签工具，自定义签文、一键分享、AI 解签。</p>
+
+        <div class="home-actions">
+          <button class="btn btn-primary btn-lg" data-nav="draw">
+            <span class="btn-icon">🎋</span> 开始抽签
+          </button>
+          <button class="btn btn-outline btn-lg" data-nav="create">
+            <span class="btn-icon">✒️</span> 创建签筒
+          </button>
+        </div>
+
+        <div class="home-features">
+          <div class="feat"><span class="feat-icon">🏮</span><span>仪式感摇签</span></div>
+          <div class="feat"><span class="feat-icon">📜</span><span>自定义签文</span></div>
+          <div class="feat"><span class="feat-icon">🤖</span><span>AI 解签</span></div>
+          <div class="feat"><span class="feat-icon">🔗</span><span>链接即分享</span></div>
+        </div>
+
+        <div class="home-recent">
+          <h3>最近的签筒</h3>
+          <ul id="home-recent-list" class="recent-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. 抽签页 ============ -->
+    <section class="page page-draw" id="page-draw">
+      <div class="draw-wrap">
+        <div class="draw-header">
+          <h2 id="draw-title">观音灵签</h2>
+          <p id="draw-desc" class="draw-desc">心诚则灵</p>
+          <button class="btn-text btn-sm" id="draw-switch">切换签筒 ▾</button>
+          <select id="draw-tube-select" class="tube-select" hidden></select>
+        </div>
+
+        <!-- 摇签区域 -->
+        <div class="stage" id="draw-stage">
+          <div class="tube" id="tube">
+            <div class="tube-body">
+              <div class="tube-stick" style="--i:0"></div>
+              <div class="tube-stick" style="--i:1"></div>
+              <div class="tube-stick" style="--i:2"></div>
+              <div class="tube-stick" style="--i:3"></div>
+              <div class="tube-stick" style="--i:4"></div>
+              <div class="tube-stick" style="--i:5"></div>
+              <div class="tube-stick" style="--i:6"></div>
+              <div class="tube-stick" style="--i:7"></div>
+            </div>
+            <div class="tube-label">靈簽</div>
+          </div>
+          <div class="draw-hint" id="draw-hint">闭上眼，默念所问之事，点击下方按钮</div>
+        </div>
+
+        <div class="draw-controls">
+          <label class="toggle-row">
+            <input type="checkbox" id="no-repeat" checked>
+            <span class="toggle"></span>
+            <span>本次不重复抽取</span>
+          </label>
+          <button class="btn btn-primary btn-xl" id="btn-draw">摇签</button>
+          <button class="btn-text btn-sm" id="btn-skip" hidden>跳过动画 ⏭</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. 签文结果页 ============ -->
+    <section class="page page-result" id="page-result">
+      <div class="result-card" id="result-card">
+        <div class="result-header">
+          <span class="result-no" id="r-no">第 一 签</span>
+          <span class="seal seal-ji" id="r-seal">上吉</span>
+        </div>
+        <div class="poem" id="r-poem">
+          <p class="poem-line">日出东来复入海</p>
+          <p class="poem-line">一轮明月照高台</p>
+        </div>
+        <div class="result-divider">❖ ❖ ❖</div>
+        <div class="jie" id="r-jie">
+          <p>此签预示诸事顺遂，所求可成，宜把握时机，乘势而上。</p>
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btn-ai">🤖 AI 解读</button>
+          <button class="btn btn-outline" id="btn-share-result">📤 分享结果</button>
+        </div>
+        <button class="btn-text" id="btn-redraw">↻ 再抽一次</button>
+      </div>
+    </section>
+
+    <!-- ============ 4. AI 解读页 ============ -->
+    <section class="page page-ai" id="page-ai">
+      <div class="ai-wrap">
+        <h2>解签台</h2>
+        <div class="ai-meta">
+          <span id="ai-meta-no">第一签 · 上吉</span>
+        </div>
+
+        <div class="ai-options">
+          <label>解读风格</label>
+          <div class="chip-row" id="style-row">
+            <button class="chip active" data-style="classic">古典解签</button>
+            <button class="chip" data-style="modern">现代幽默</button>
+            <button class="chip" data-style="savage">毒舌吐槽</button>
+          </div>
+
+          <label>所问之事（可选）</label>
+          <div class="chip-row" id="cause-row">
+            <button class="chip active" data-cause="none">不限</button>
+            <button class="chip" data-cause="career">事业</button>
+            <button class="chip" data-cause="love">感情</button>
+            <button class="chip" data-cause="study">学业</button>
+            <button class="chip" data-cause="health">健康</button>
+          </div>
+        </div>
+
+        <!-- API Key 配置区 -->
+        <div class="key-config" id="key-config">
+          <div class="key-status" id="key-status">
+            <span id="key-status-text">未配置 API Key</span>
+            <button class="btn-text btn-sm" id="btn-edit-key">配置 Key</button>
+          </div>
+          <div class="key-input-area" id="key-input-area" hidden>
+            <input type="text" id="api-key-input" placeholder="粘贴你的智谱 API Key（格式 xxxx.yyyy）" autocomplete="off">
+            <div class="key-actions">
+              <button class="btn btn-primary btn-sm" id="btn-save-key">保存</button>
+              <button class="btn-text btn-sm" id="btn-cancel-key">取消</button>
+              <a class="btn-text btn-sm" href="https://open.bigmodel.cn/usercenter/apikeys" target="_blank" rel="noopener">申请 Key →</a>
+            </div>
+            <p class="key-tip">Key 仅保存在你的浏览器中，不会上传到服务器。</p>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btn-interpret">开始解读</button>
+
+        <div class="ai-output" id="ai-output">
+          <div class="ai-placeholder">解签结果将在此呈现</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. 签筒创建页 ============ -->
+    <section class="page page-create" id="page-create">
+      <div class="create-wrap">
+        <h2>创建签筒</h2>
+
+        <div class="form-group">
+          <label>签筒名称 *</label>
+          <input type="text" id="f-name" placeholder="例：2026 新春祝福签" maxlength="20">
+        </div>
+        <div class="form-group">
+          <label>简介</label>
+          <textarea id="f-desc" rows="2" placeholder="一句话介绍这套签文的由来"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>预设模板</label>
+            <select id="f-template">
+              <option value="blank">空白起步</option>
+              <option value="blessing">祝福签（10签）</option>
+              <option value="fortune">今日运势签（12签）</option>
+              <option value="task">团建任务签（8签）</option>
+              <option value="trick">整蛊签（10签）</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>封面风格</label>
+            <select id="f-cover">
+              <option value="red">朱红</option>
+              <option value="teal">黛青</option>
+              <option value="gold">鎏金</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label>签文列表</label>
+            <div>
+              <button class="btn-text btn-sm" id="btn-ai-gen">✨ AI 一键生成</button>
+              <button class="btn-text btn-sm" id="btn-add-stick">＋ 新增</button>
+            </div>
+          </div>
+          <div id="stick-list" class="stick-list"></div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-outline" data-nav="home">取消</button>
+          <button class="btn btn-primary" id="btn-save-tube">保存签筒</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. 我的签筒页 ============ -->
+    <section class="page page-my" id="page-my">
+      <div class="my-wrap">
+        <h2>我的签筒</h2>
+        <div class="my-tabs">
+          <button class="chip active" data-tab="tubes">我创建的</button>
+          <button class="chip" data-tab="history">我的抽签记录</button>
+        </div>
+
+        <div id="tab-tubes" class="tab-pane active">
+          <ul id="my-tubes-list" class="my-tubes"></ul>
+        </div>
+        <div id="tab-history" class="tab-pane">
+          <ul id="my-history-list" class="my-history"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 全局 Toast -->
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- 结果分享图片（canvas 导出用） -->
+  <canvas id="share-canvas" width="600" height="900" hidden></canvas>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
